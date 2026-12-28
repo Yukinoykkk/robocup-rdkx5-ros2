@@ -33,6 +33,21 @@ flowchart LR
 
 [动作回放](src/carbot_control_cpp/src/inertial_path_node.cpp)提供直行、左转、右转、掉头、泊车、绕障六种定时动作。每段保存车速、舵机指令和持续时间。节点也包含基于航向与轮速的路径逻辑，六项比赛动作采用定时回放。切换控制权时，[视觉延时状态机](src/carbot_control_cpp/src/vision_delay.hpp)按会话编号区分新旧样本，避免把上一段残留的视觉指令用在下一段。
 
+### 车道扫描在 RDK X5 上耗时多少？
+
+车道边界的逐行搜索是这次优化的重点。Python 负责图像处理、曲线拟合和状态管理，C++ 扩展每帧接收一次掩膜和历史边界，返回左右采样点。用[同一组输入对照两种实现](src/carbot_vision/test/test_lane_native.py)，再用[合成掩膜基准脚本](tools/benchmark_lane_scan.py)测量扫描开销。
+
+| RDK X5 板端记录 | 单次扫描中位耗时 | 第 95 百分位耗时 |
+| --- | ---: | ---: |
+| Python | 65.928 ms | 67.078 ms |
+| C++ / pybind11 | 1.573 ms | 1.649 ms |
+
+数据来自比赛期间的板端测试。合成掩膜宽 640 像素，逐帧扫描 130 行，计时包含跨语言调用和结果转换。相机采集、透视变换、曲线拟合与目标检测均在计时范围之外。完成下方离线构建后，可在仓库根目录运行同一脚本。不同硬件的绝对耗时会有差异。
+
+```bash
+PYTHONPATH=src/carbot_vision python tools/benchmark_lane_scan.py --frames 200
+```
+
 ### 运行条件
 
 | 组件 | 代码与约定 |
