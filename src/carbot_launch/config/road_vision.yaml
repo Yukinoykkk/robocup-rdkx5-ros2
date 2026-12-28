@@ -1,0 +1,34 @@
+/carbot_vision_node:
+  ros__parameters:
+    # Set these after checking `ros2 topic list -t` on the RDK X5.
+    image_topic: /image
+    image_type: compressed  # compressed or raw
+
+    # White-marking segmentation. Tune while viewing /road_vision/mask_image.
+    white_max_s: 90
+    white_min_v: 170
+    white_min_l: 175
+
+    # Normalised trapezoid vertices in source-image order: TL, TR, BR, BL.
+    roi_top_left: [0.24, 0.38]
+    roi_top_right: [0.76, 0.38]
+    roi_bottom_right: [0.98, 0.94]
+    roi_bottom_left: [0.02, 0.94]
+
+    # Bird's-eye processing image. Rows are 0..479 from far/top to near/bottom.
+    bird_width: 640
+    bird_height: 480
+    scan_top_row: 144
+    scan_bottom_row: 403
+    min_segment_width: 4
+    min_row_lane_width_px: 140
+    min_lane_width_ratio: 0.22
+    max_lane_width_ratio: 0.94
+    max_hold_frames: 4
+
+    # suggested_steering is only a debug value; it is never sent to the chassis.
+    # Per-row weight = heading_weight + lateral_weight * normalized row position.
+    # Top/far rows keep influence; bottom/near rows receive more weight.
+    lateral_weight: 1.0
+    heading_weight: 0.65
+    steering_gain: 0.008

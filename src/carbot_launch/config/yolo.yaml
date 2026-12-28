@@ -1,0 +1,14 @@
+/carbot_yolo:
+  ros__parameters:
+    image_topic: /image
+    confidence_threshold: 0.4
+    iou_threshold: 0.5
+    green_light_threshold: 0.6
+    green_light_confirm_frames: 1
+    yolo_start_row: 0
+    yolo_max_row: 479
+    max_fps: 5.0
+    cpu_threads: 2
+# Class order is read and validated from best.onnx metadata:
+# 0 red_light, 1 green_light, 2 go_straight, 3 turn_right,
+# 4 turn_left, 5 park, 6 u_turn, 7 barrier, 8 xin.

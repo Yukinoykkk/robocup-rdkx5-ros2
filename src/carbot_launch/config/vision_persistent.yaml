@@ -1,0 +1,7 @@
+/carbot_vision_node:
+  ros__parameters:
+    white_max_s: 90
+    white_min_v: 170
+    white_min_l: 175
+    scan_top_row: 144
+    scan_bottom_row: 403

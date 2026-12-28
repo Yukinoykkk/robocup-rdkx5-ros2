@@ -1,0 +1,41 @@
+# ROS 2 and local Python builds
+build/
+install/
+log/
+.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+*.py[cod]
+*.so
+*.dll
+*.dylib
+*.exe
+*.obj
+*.o
+*.lib
+*.exp
+*.a
+*.pdb
+*.whl
+# Local models, board data and recordings
+*.onnx
+*.bin
+*.pth
+*.pt
+*.db3
+*.mcap
+*.bag
+*.csv
+*.zip
+*.tar*
+*.mp4
+*.jpg
+*.png
+# Environment and editor files
+.env*
+*.pem
+*.key
+.vscode/
+.idea/
+.DS_Store

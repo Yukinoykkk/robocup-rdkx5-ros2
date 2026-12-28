@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>carbot_launch</name>
+  <version>0.0.1</version>
+  <description>Launch files for camera-based white-road-boundary tracking</description>
+
+  <maintainer email="205123403+Yukinoykkk@users.noreply.github.com">Yukinoykkk</maintainer>
+
+  <license>MIT</license>
+
+  <depend>rclpy</depend>
+  <exec_depend>std_srvs</exec_depend>
+  <depend>sensor_msgs</depend>
+
+  <exec_depend>ros2launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+
+  <exec_depend>carbot_vision</exec_depend>
+  <exec_depend>carbot_control_cpp</exec_depend>
+  <exec_depend>hobot_usb_cam</exec_depend>
+  <exec_depend>websocket</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

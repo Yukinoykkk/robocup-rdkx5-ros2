@@ -1,0 +1,8 @@
+imu_attitude:
+  ros__parameters:
+    frame_id: gyro_link
+    calibration_duration_s: 3.0
+    stationary_gyro_threshold_rad_s: 0.08
+    two_kp: 1.0
+    two_ki: 0.0
+    publish_period_ms: 20

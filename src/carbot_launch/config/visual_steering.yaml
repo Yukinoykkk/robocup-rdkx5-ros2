@@ -1,0 +1,73 @@
+/visual_steering:
+  ros__parameters:
+    serial_device: /dev/ttyACM0
+    baud_rate: 115200
+    # Existing protocol units. Calibrated for the competition chassis.
+    left: 60.0
+    center: 80.0
+    right: 105.0
+    # Positive image error -> right. Conservative initial values, tune on board.
+    kp: 0.8
+    kd: 0.03
+    error_scale_px: 120.0
+    deadband_px: 2.0
+    filter_tau: 0.10
+    derivative_tau: 0.08
+    slew_rate: 60.0
+    # green_speed_mm_s defaults to the saved start_speed_mm_s when absent.
+    running_min_speed_mm_s: 0
+    speed_error_max_px: 120.0
+    green_delay_s: 0.0
+    vision_error_delay_s: 0.0
+    traffic_signs.go_straight.x_min: 0
+    traffic_signs.go_straight.x_max: 640
+    traffic_signs.go_straight.y_min: 0
+    traffic_signs.go_straight.y_max: 479
+    traffic_signs.go_straight.valid_frames: 3
+    traffic_signs.go_straight.wait_disappear: false
+    traffic_signs.go_straight.disappear_frames: 3
+    traffic_signs.turn_left.x_min: 0
+    traffic_signs.turn_left.x_max: 640
+    traffic_signs.turn_left.y_min: 0
+    traffic_signs.turn_left.y_max: 479
+    traffic_signs.turn_left.valid_frames: 3
+    traffic_signs.turn_left.wait_disappear: false
+    traffic_signs.turn_left.disappear_frames: 3
+    traffic_signs.turn_right.x_min: 0
+    traffic_signs.turn_right.x_max: 640
+    traffic_signs.turn_right.y_min: 0
+    traffic_signs.turn_right.y_max: 479
+    traffic_signs.turn_right.valid_frames: 3
+    traffic_signs.turn_right.wait_disappear: false
+    traffic_signs.turn_right.disappear_frames: 3
+    traffic_signs.u_turn.x_min: 0
+    traffic_signs.u_turn.x_max: 640
+    traffic_signs.u_turn.y_min: 0
+    traffic_signs.u_turn.y_max: 479
+    traffic_signs.u_turn.valid_frames: 3
+    traffic_signs.u_turn.wait_disappear: false
+    traffic_signs.u_turn.disappear_frames: 3
+    traffic_signs.park.x_min: 0
+    traffic_signs.park.x_max: 640
+    traffic_signs.park.y_min: 0
+    traffic_signs.park.y_max: 479
+    traffic_signs.park.valid_frames: 3
+    traffic_signs.park.wait_disappear: false
+    traffic_signs.park.disappear_frames: 3
+    traffic_signs.barrier.x_min: 0
+    traffic_signs.barrier.x_max: 640
+    traffic_signs.barrier.y_min: 0
+    traffic_signs.barrier.y_max: 479
+    traffic_signs.barrier.valid_frames: 3
+    traffic_signs.barrier.wait_disappear: false
+    traffic_signs.barrier.disappear_frames: 3
+    traffic_signs.barrier.min_area_px2: 0
+    traffic_signs.xin.x_min: 0
+    traffic_signs.xin.x_max: 640
+    traffic_signs.xin.y_min: 0
+    traffic_signs.xin.y_max: 479
+    traffic_signs.xin.valid_frames: 3
+    traffic_signs.xin.wait_disappear: false
+    traffic_signs.xin.disappear_frames: 3
+    traffic_signs.xin.min_area_px2: 0
+    # Keep the last target between usable scan results; no image-age timeout.

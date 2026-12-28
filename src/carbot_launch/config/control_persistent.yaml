@@ -1,0 +1,15 @@
+/visual_steering:
+  ros__parameters:
+    start_speed_mm_s: 100
+    drive_speed_mm_s: 0
+    servo_enable: true
+    left: 60.0
+    center: 80.0
+    right: 105.0
+    kp: 0.8
+    kd: 0.03
+    error_scale_px: 120.0
+    deadband_px: 2.0
+    filter_tau: 0.10
+    derivative_tau: 0.08
+    slew_rate: 60.0

@@ -1,0 +1,4 @@
+/carbot_yolo:
+  ros__parameters:
+    yolo_start_row: 0
+    yolo_max_row: 479
